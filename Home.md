@@ -41,7 +41,7 @@ LandmarkDiff predicts post-surgical facial appearance by combining MediaPipe 478
 | Page | Description |
 |------|-------------|
 | [Deployment](Deployment) | Docker, Gradio, REST API deployment options |
-| [FAQ](FAQ) | VRAM requirements, inference modes, custom procedures, intensity scaling |
+| [FAQ](FAQ) | VRAM requirements, inference modes, custom procedures, symmetry analysis |
 | [Troubleshooting](Troubleshooting) | Common errors and how to fix them |
 
 ### Development
@@ -49,6 +49,7 @@ LandmarkDiff predicts post-surgical facial appearance by combining MediaPipe 478
 | Page | Description |
 |------|-------------|
 | [Contributing](Contributing) | Development setup, PR process, testing requirements |
+| [Roadmap](Roadmap) | Planned milestones: v0.3 (data-driven training), v0.4 (multi-view), v1.0 (clinical validation) |
 
 ---
 

@@ -103,6 +103,27 @@ Any SD1.5-compatible checkpoint should work. SD2.x and SDXL checkpoints are not 
 
 Any format readable by OpenCV: JPEG, PNG, BMP, TIFF, WebP. The input is resized to 512x512 internally. For best results, use well-lit clinical photos with the face centered and filling most of the frame.
 
+## How does the symmetry analysis work?
+
+The Gradio demo includes a "Symmetry Analysis" tab that computes bilateral facial symmetry scores. It works by comparing corresponding left/right landmark positions across five facial regions: eyes, eyebrows, nose, mouth, and jawline.
+
+For each region, the analyzer:
+1. Identifies matched left/right landmark pairs from the MediaPipe face mesh
+2. Mirrors the left landmarks across the midline axis
+3. Computes the normalized distance between mirrored left landmarks and their right-side counterparts
+4. Converts the distance to a 0-100 score (100 = perfect symmetry)
+
+Scores are interpreted as:
+- 90-100: highly symmetric (typical of healthy faces)
+- 70-89: mild asymmetry
+- Below 70: notable asymmetry
+
+The overlay visualization color-codes each region: green (>80), yellow (50-80), red (<50).
+
+You can also use the "Compare Pre/Post" mode to see how a surgical prediction changes facial symmetry, which is useful for evaluating whether a procedure improves or reduces bilateral balance.
+
+The symmetry analysis runs entirely on CPU using landmark positions only -- no diffusion model is needed.
+
 ## Known Limitations
 
 - **Single face only:** The pipeline processes one face per image. Multi-face images will use the first detected face.
