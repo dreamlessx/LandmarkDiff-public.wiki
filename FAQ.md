@@ -28,7 +28,7 @@ See the detailed guide on the [Contributing](Contributing) page. In summary:
 
 **TPS (Thin Plate Spline):**
 - CPU-only, instant results (~50ms)
-- Pure geometric warp -- moves pixels, no texture synthesis
+- Pure geometric warp: moves pixels, no texture synthesis
 - Good for quick previews and interactive demos
 - No model download needed
 
@@ -72,7 +72,7 @@ Three mechanisms protect identity:
 
 2. **IP-Adapter (controlnet_ip mode):** Feeds an ArcFace embedding of the input face into the generation process, biasing SD1.5 toward preserving the person's identity.
 
-3. **ArcFace verification (post-processing):** After generation, cosine similarity between ArcFace embeddings of input and output is computed. If it drops below 0.6, the output is flagged with an identity drift warning. This is a quality gate, not a rejection -- the output is still returned.
+3. **ArcFace verification (post-processing):** After generation, cosine similarity between ArcFace embeddings of input and output is computed. If it drops below 0.6, the output is flagged with an identity drift warning. This is a quality gate, not a rejection: the output is still returned.
 
 ## What face poses are supported?
 
@@ -97,32 +97,11 @@ pipe = LandmarkDiffPipeline(
 )
 ```
 
-Any SD1.5-compatible checkpoint should work. SD2.x and SDXL checkpoints are not supported -- the ControlNet is trained specifically for SD1.5's architecture.
+Any SD1.5-compatible checkpoint should work. SD2.x and SDXL checkpoints are not supported: the ControlNet is trained specifically for SD1.5's architecture.
 
 ## What image formats are supported?
 
 Any format readable by OpenCV: JPEG, PNG, BMP, TIFF, WebP. The input is resized to 512x512 internally. For best results, use well-lit clinical photos with the face centered and filling most of the frame.
-
-## How does the symmetry analysis work?
-
-The Gradio demo includes a "Symmetry Analysis" tab that computes bilateral facial symmetry scores. It works by comparing corresponding left/right landmark positions across five facial regions: eyes, eyebrows, nose, mouth, and jawline.
-
-For each region, the analyzer:
-1. Identifies matched left/right landmark pairs from the MediaPipe face mesh
-2. Mirrors the left landmarks across the midline axis
-3. Computes the normalized distance between mirrored left landmarks and their right-side counterparts
-4. Converts the distance to a 0-100 score (100 = perfect symmetry)
-
-Scores are interpreted as:
-- 90-100: highly symmetric (typical of healthy faces)
-- 70-89: mild asymmetry
-- Below 70: notable asymmetry
-
-The overlay visualization color-codes each region: green (>80), yellow (50-80), red (<50).
-
-You can also use the "Compare Pre/Post" mode to see how a surgical prediction changes facial symmetry, which is useful for evaluating whether a procedure improves or reduces bilateral balance.
-
-The symmetry analysis runs entirely on CPU using landmark positions only -- no diffusion model is needed.
 
 ## Known Limitations
 

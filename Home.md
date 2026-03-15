@@ -23,7 +23,7 @@ LandmarkDiff predicts post-surgical facial appearance by combining MediaPipe 478
 
 | Page | Description |
 |------|-------------|
-| [Architecture](Architecture) | Full pipeline diagram -- from face mesh extraction to post-processing |
+| [Architecture](Architecture) | Full pipeline diagram, from face mesh extraction to post-processing |
 | [Procedures](Procedures) | All 6 supported surgical procedures with landmark indices and displacement patterns |
 | [API Reference](API-Reference) | Key classes: `LandmarkDiffPipeline`, `FaceLandmarks`, `DeformationHandle`, etc. |
 | [Configuration](Configuration) | YAML experiment config schema, CLI flags, environment variables |
@@ -41,7 +41,7 @@ LandmarkDiff predicts post-surgical facial appearance by combining MediaPipe 478
 | Page | Description |
 |------|-------------|
 | [Deployment](Deployment) | Docker, Gradio, REST API deployment options |
-| [FAQ](FAQ) | VRAM requirements, inference modes, custom procedures, symmetry analysis |
+| [FAQ](FAQ) | VRAM requirements, inference modes, custom procedures, intensity scaling |
 | [Troubleshooting](Troubleshooting) | Common errors and how to fix them |
 
 ### Development
@@ -49,7 +49,6 @@ LandmarkDiff predicts post-surgical facial appearance by combining MediaPipe 478
 | Page | Description |
 |------|-------------|
 | [Contributing](Contributing) | Development setup, PR process, testing requirements |
-| [Roadmap](Roadmap) | Planned milestones: v0.3 (data-driven training), v0.4 (multi-view), v1.0 (clinical validation) |
 
 ---
 

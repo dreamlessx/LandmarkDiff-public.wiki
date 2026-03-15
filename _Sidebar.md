@@ -26,7 +26,6 @@
 
 **Development**
 - [Contributing](Contributing)
-- [Roadmap](Roadmap)
 
 ---
 
